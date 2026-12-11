@@ -4,11 +4,11 @@ export const products = [
   // CAKES
   { id:4, name:"Spider Man Cake", category:"Cakes", image:"🎂", description:"Spider-Man themed celebration cake.", sizes:[{size:"1 Pound",price:2500},{size:"2 Pounds",price:3500}] },
 
-  { id:5, name:"Vintage Star Cake", category:"Cakes", image:"⭐", description:"Elegant vintage star cake.", sizes:[{size:"2 Pounds",price:2500},{size:"3 Pounds",price:3600}] },
+  { id:5, name:"Vintage Star Cake", category:"Cakes", image:"⭐", description:"Elegant vintage star cake.", sizes:[{size:"1 Pounds",price:2500},{size:"2 Pounds",price:3600}] },
 
   { id:6, name:"Champagne Pearl", category:"Cakes", image:"🎂", description:"Beautiful champagne coloured pearl cake.", sizes:[{size:"Bento",price:1600},{size:"1 Pound",price:2500},{size:"2 Pounds",price:3600}] },
 
-  { id:7, name:"Butterfly and Small Pearl", category:"Cakes", image:"🦋", description:"Delicate butterfly cake with small pearl decorations.", sizes:[{size:"Bento",price:1500},{size:"1 Pound",price:2400},{size:"3 Pounds",price:3400}] },
+  { id:7, name:"Butterfly and Small Pearl", category:"Cakes", image:"🦋", description:"Delicate butterfly cake with small pearl decorations.", sizes:[{size:"Bento",price:1500},{size:"1 Pound",price:2400},{size:"2 Pounds",price:3400}] },
 
   { id:8, name:"Lavender Butterfly Cake", category:"Cakes", image:"🦋", description:"Lavender cake decorated with butterflies.", sizes:[{size:"Bento",price:1500},{size:"1 Pound",price:2300},{size:"2 Pounds",price:3300}] },
 
@@ -26,7 +26,7 @@ export const products = [
   // BIRTHDAY THEMED CAKES
   { id:12, name:"Cars Theme Cake", category:"Birthday Cakes", image:"🏎️", description:"Fun Cars themed birthday cake.", sizes:[{size:"Bento",price:1500},{size:"1 Pound",price:2300},{size:"2 Pounds",price:3300}] },
 
-  { id:13, name:"Lilly Cake", category:"Birthday Cakes", image:"🌸", description:"Elegant cake decorated with beautiful lilies.", sizes:[{size:"Bento",price:1700},{size:"1 Pound",price:2600},{size:"3 Pounds",price:3600}] },
+  { id:13, name:"Lilly Cake", category:"Birthday Cakes", image:"🌸", description:"Elegant cake decorated with beautiful lilies.", sizes:[{size:"Bento",price:1700},{size:"1 Pound",price:2600},{size:"2 Pounds",price:3600}] },
 
   { id:14, name:"Grandmother Theme Cake", category:"Birthday Cakes", image:"🎂", description:"A special birthday cake for grandmother.", sizes:[{size:"Bento",price:1600},{size:"1 Pound",price:2500},{size:"2 Pounds",price:3500}] },
 

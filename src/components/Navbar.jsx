@@ -1,5 +1,5 @@
 
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 function Navbar() {
   return (
@@ -9,19 +9,18 @@ function Navbar() {
       </Link>
 
       <div className="nav-links">
-        <Link to="/">Home</Link>
-        <Link to="/menu">Our Collection</Link>
-        <Link to="/customize">Customize Cake</Link>
-        <Link to="/story">Our Story</Link>
-        <Link to="/contact">Contact</Link>
+        <NavLink to="/" end>Home</NavLink>
+        <NavLink to="/menu">Our Collection</NavLink>
+        <NavLink to="/customize">Customize Cake</NavLink>
+        <NavLink to="/story">Our Story</NavLink>
+        <NavLink to="/contact">Contact</NavLink>
       </div>
 
-      <Link to="/cart" className="cart-link">
+      <NavLink to="/cart" className="cart-link">
         🛒 Cart
-      </Link>
+      </NavLink>
     </nav>
   );
 }
 
 export default Navbar;
-

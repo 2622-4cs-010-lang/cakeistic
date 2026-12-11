@@ -1,7 +1,5 @@
 
-/* =========================
-   NAVBAR
-========================= */
+/* NAVBAR */
 
 .navbar {
   background: linear-gradient(
@@ -18,6 +16,9 @@
   gap: 15px;
   border-bottom: 2px solid #D7C2EE;
   box-shadow: 0 3px 12px rgba(75, 48, 56, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
 .logo {
@@ -31,21 +32,28 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 28px;
+  gap: 15px;
   flex-wrap: wrap;
 }
 
+/* Navigation links */
 .nav-links a {
   color: #4B3038;
   font-size: 14px;
   font-weight: 500;
+  padding: 10px 18px;
+  border-radius: 25px;
   transition: 0.3s;
 }
 
-.nav-links a:hover {
-  color: #80649C;
+/* Same hover effect for all links */
+.nav-links a:hover,
+.nav-links a.active {
+  background-color: #D7C2EE;
+  color: #FFFFFF;
 }
 
+/* Cart */
 .cart-link {
   background-color: #E9DDF7;
   color: #4B3038;
@@ -56,11 +64,11 @@
   transition: 0.3s;
 }
 
-.cart-link:hover {
+.cart-link:hover,
+.cart-link.active {
   background-color: #D7C2EE;
   color: #FFFFFF;
 }
-
 
 /* =========================
    HERO SECTION
@@ -877,5 +885,62 @@
 @media (max-width: 480px) {
   .selection-modal {
     padding: 24px 18px;
+  }
+}
+
+.story-page {
+  min-height: 85vh;
+  padding: 80px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.68),
+      rgba(255, 255, 255, 0.68)
+    ),
+    url("./assets/images/our-story-bg.webp");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.story-content {
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+  padding: 45px 35px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  text-align: center;
+}
+
+.story-content h1 {
+  color: #B96678;
+  font-size: 48px;
+  margin-bottom: 25px;
+}
+
+.story-content p {
+  color: #594348;
+  font-size: 16px;
+  line-height: 2;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 600px) {
+  .story-page {
+    padding: 45px 15px;
+  }
+
+  .story-content {
+    padding: 30px 18px;
+  }
+
+  .story-content h1 {
+    font-size: 36px;
   }
 }
