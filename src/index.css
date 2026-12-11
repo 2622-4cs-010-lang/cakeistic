@@ -1,12 +1,20 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
 
 :root {
-  font-family: 'Poppins', sans-serif;
-  color: #57413D;
-  background: #FFF8EE;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  --blush: #F3C6D7;
+  --baby-pink: #F8DDE8;
+  --dusty-rose: #D99AAF;
+  --soft-pink: #FCEBF1;
+
+  --lavender: #E9DDF7;
+  --dusty-lavender: #D7C2EE;
+  --deep-lavender: #80649C;
+
+  --cream: #FFF9F5;
+  --white: #FFFFFF;
+  --strawberry: #C94F68;
+  --cocoa: #4B3038;
 }
 
 * {
@@ -15,9 +23,15 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  min-width: 320px;
-  background: #FFF8EE;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--cream);
+  color: var(--cocoa);
+  line-height: 1.6;
 }
 
 a {
@@ -25,11 +39,18 @@ a {
   color: inherit;
 }
 
-button {
+button,
+input,
+select,
+textarea {
   font-family: inherit;
+}
+
+button {
   cursor: pointer;
 }
 
-input, select {
-  font-family: inherit;
+img {
+  max-width: 100%;
+  display: block;
 }
