@@ -1,10 +1,15 @@
 
 import { Link } from "react-router-dom";
+import heroCake from "../assets/image/hero-cake.png";
 
 function Hero() {
   return (
-    <section className="hero">
-
+    <section
+      className="hero"
+      style={{
+        backgroundImage: `linear-gradient(rgba(255, 247, 250, 0.35), rgba(255, 247, 250, 0.35)), url(${heroCake})`
+      }}
+    >
       <div className="hero-text">
 
         <p className="tagline">
@@ -27,12 +32,6 @@ function Hero() {
         </Link>
 
       </div>
-
-      <div className="hero-art">
-        <span>🏡</span>
-        <p>Welcome to our little bakery!</p>
-      </div>
-
     </section>
   );
 }
