@@ -1,6 +1,6 @@
 
 import { Link } from "react-router-dom";
-import heroCake from "../assets/image/hero-cake.png";
+import heroCake from "../assets/image/hero-cake.avif";
 
 function Hero() {
   return (

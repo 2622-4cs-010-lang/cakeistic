@@ -83,8 +83,8 @@
   align-items: center;
   justify-content: flex-start;
 
-  background-size: contain;
-  background-position: right center;
+  background-size: cover;
+  background-position: center center;
   background-repeat: no-repeat;
   background-color: #F8DDE8;
 
