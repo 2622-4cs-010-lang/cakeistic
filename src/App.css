@@ -1045,3 +1045,236 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* HOMEPAGE CATEGORY SECTION */
+
+.category-section {
+  background-color: #FFF9F5;
+  padding: 55px 7% 70px;
+  text-align: center;
+}
+
+.category-subtitle {
+  color: #DC8895;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.category-section h2 {
+  font-family: 'Playfair Display', serif;
+  color: #4B3038;
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.category-description {
+  color: #96747D;
+  font-size: 14px;
+  margin-bottom: 45px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 30px;
+  max-width: 1150px;
+  margin: auto;
+}
+
+.category-card {
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-7px);
+}
+
+.category-image {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FECBC8, #E9DDF7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 4px 15px rgba(75, 48, 56, 0.10);
+}
+
+.category-image span {
+  font-size: 65px;
+}
+
+.category-card h3 {
+  font-family: 'Playfair Display', serif;
+  color: #4B3038;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.category-card:hover h3 {
+  color: #C94F68;
+}
+
+@media (max-width: 800px) {
+  .category-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px 15px;
+  }
+}
+
+@media (max-width: 500px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .category-image {
+    width: 120px;
+    height: 120px;
+  }
+
+  .category-section h2 {
+    font-size: 28px;
+  }
+}
+.simple-page a {
+  color: #B96678;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.simple-page a:hover {
+  color: #80649C;
+  text-decoration: underline;
+}
+
+/* CONTACT PAGE */
+
+.contact-page {
+  background: linear-gradient(135deg, #FFF7F5, #FFF2FF, #FECBC8);
+  padding: 85px 7% 75px;
+  min-height: 620px;
+  text-align: center;
+}
+
+.contact-heading {
+  max-width: 650px;
+  margin: 0 auto 55px;
+}
+
+.contact-subtitle {
+  color: #B96678;
+  font-size: 12px;
+  letter-spacing: 4px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.contact-heading h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 46px;
+  color: #594348;
+  margin-bottom: 15px;
+}
+
+.contact-heading > p:last-child {
+  color: #806C70;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.contact-cards {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.contact-card {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 40px 25px;
+  border-radius: 18px;
+  border: 1px solid #F4D8D8;
+  box-shadow: 0 8px 25px rgba(89, 67, 72, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 30px rgba(89, 67, 72, 0.13);
+}
+
+.contact-icon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  background: #FFF2FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+}
+
+.contact-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  color: #594348;
+  margin-bottom: 12px;
+}
+
+.contact-card p {
+  color: #89777B;
+  font-size: 13px;
+  line-height: 1.8;
+  min-height: 48px;
+  margin-bottom: 20px;
+}
+
+.contact-card a {
+  color: #B96678;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid #DC8895;
+  padding-bottom: 4px;
+}
+
+.contact-card a:hover {
+  color: #594348;
+}
+
+.contact-note {
+  margin-top: 55px;
+  color: #96747D;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 17px;
+}
+
+.contact-note span {
+  color: #DC8895;
+  margin: 0 12px;
+}
+
+@media (max-width: 800px) {
+  .contact-cards {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+  }
+
+  .contact-heading h1 {
+    font-size: 36px;
+  }
+}
+
+.contact-icon img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}

@@ -8,19 +8,16 @@ function CustomizeForm() {
 
     const size = form.size.value;
     const flavour = form.flavour.value;
-    const filling = form.filling.value;
-    const design = form.design.value;
     const message = form.message.value;
+    const reference = form.reference.files[0];
 
-    // Replace with the owner's WhatsApp number
-    const phone = "923001234567";
+    const phone = "923148810770";
 
     const text = `Hello Cakeistic! I want to customize a cake.
 
 Cake Size: ${size}
 Flavour: ${flavour}
-Filling: ${filling}
-Design: ${design}
+Reference Picture: ${reference ? reference.name + " (I will attach it in WhatsApp)" : "Not provided"}
 Message on Cake: ${message || "No message"}`;
 
     const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
@@ -42,55 +39,47 @@ Message on Cake: ${message || "No message"}`;
 
         <div className="form-grid">
 
+          {/* CAKE SIZE */}
           <div className="form-group">
             <label>Cake Size</label>
 
             <select name="size" required>
               <option value="">Select Size</option>
+              <option>Bento</option>
               <option>1 Pound</option>
               <option>2 Pounds</option>
-              <option>3 Pounds</option>
             </select>
           </div>
 
+          {/* FLAVOUR */}
           <div className="form-group">
             <label>Flavour</label>
 
             <select name="flavour" required>
               <option value="">Select Flavour</option>
-              <option>Chocolate</option>
               <option>Vanilla</option>
-              <option>Red Velvet</option>
-              <option>Strawberry</option>
-            </select>
-          </div>
-
-          <div className="form-group">
-            <label>Filling</label>
-
-            <select name="filling" required>
-              <option value="">Select Filling</option>
-              <option>Chocolate</option>
-              <option>Strawberry Cream</option>
-              <option>Lotus</option>
-              <option>Vanilla Cream</option>
-            </select>
-          </div>
-
-          <div className="form-group">
-            <label>Design</label>
-
-            <select name="design" required>
-              <option value="">Select Design</option>
-              <option>Simple</option>
-              <option>Floral</option>
-              <option>Birthday Theme</option>
-              <option>Custom Design</option>
+              <option>Chocolate Fudge</option>
+              <option>Pineapple</option>
+              <option>Coffee</option>
             </select>
           </div>
 
         </div>
 
+        {/* REFERENCE PICTURE */}
+        <div className="form-group">
+          <label>Upload Reference Picture (Optional)</label>
+
+          <input
+            type="file"
+            name="reference"
+            accept="image/*"
+          />
+
+          <small>Upload an image of the cake design you want.</small>
+        </div>
+
+        {/* MESSAGE ON CAKE */}
         <div className="form-group">
           <label>Message on Cake (Optional)</label>
 
