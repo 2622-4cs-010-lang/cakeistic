@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { products } from "../data/products";
@@ -13,10 +13,10 @@ const categories = [
 ];
 
 const categoryMapping = {
-  "Cakes": ["Cakes"],
+  Cakes: ["Cakes"],
   "Birthday Themed Cakes": ["Birthday Cakes"],
   "Anniversary Cakes": ["Anniversary Cakes"],
-  "Events": ["Events"],
+  Events: ["Events"],
   "Brownies and Brookies": ["Brownies", "Brookies"],
 };
 
@@ -36,11 +36,23 @@ function Menu() {
 
   const [message, setMessage] = useState("");
 
+  // Automatically hide success message after 3 seconds
+  useEffect(() => {
+    if (!message) return;
+
+    const timer = setTimeout(() => {
+      setMessage("");
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [message]);
+
+  // Get products belonging to selected category
   const filteredProducts = products.filter((product) =>
     categoryMapping[activeCategory].includes(product.category)
   );
 
-  // Get available sizes for each cake
+  // Get available sizes for each product
   const getSizes = (product) => {
     if (product.sizes) {
       return product.sizes;
@@ -54,7 +66,7 @@ function Menu() {
     ];
   };
 
-  // Open cake selection
+  // Open cake size and flavour selection
   const handleAddClick = (product) => {
     setSelectedProduct(product);
     setSelectedSize(getSizes(product)[0].size);
@@ -62,7 +74,7 @@ function Menu() {
     setMessage("");
   };
 
-  // Add selected product to cart
+  // Save selected cake to cart
   const handleConfirmAdd = () => {
     if (!selectedProduct || !selectedSize || !selectedFlavour) {
       return;
@@ -108,9 +120,8 @@ function Menu() {
 
     window.dispatchEvent(new Event("cartUpdated"));
 
-    setMessage("Added to cart successfully!");
-
     setSelectedProduct(null);
+    setMessage(`${selectedProduct.name} added to cart successfully!`);
   };
 
   // Add brownies and brookies directly
@@ -141,9 +152,10 @@ function Menu() {
 
     window.dispatchEvent(new Event("cartUpdated"));
 
-    setMessage(`${product.name} added to cart!`);
+    setMessage(`${product.name} added to cart successfully!`);
   };
 
+  // Identify cake products
   const isCake = (product) =>
     ["Cakes", "Birthday Cakes", "Anniversary Cakes", "Events"].includes(
       product.category
@@ -187,16 +199,16 @@ function Menu() {
           <h2>{activeCategory}</h2>
 
           {message && (
-            <p className="cart-success-message">
-              {message}
-            </p>
+            <div className="cart-success-message" role="status">
+              <span>✓</span> {message}
+            </div>
           )}
 
           {filteredProducts.length > 0 ? (
             <div className="product-grid">
 
               {filteredProducts.map((product) => (
-                <div className="product-card" key={product.id}>
+                <div className="product-card" key={`${product.id}-${product.category}`}>
 
                   <div className="product-image">
                     {product.image}
