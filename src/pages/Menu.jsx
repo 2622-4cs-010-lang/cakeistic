@@ -121,7 +121,7 @@ function Menu() {
     window.dispatchEvent(new Event("cartUpdated"));
 
     setSelectedProduct(null);
-    setMessage(`${selectedProduct.name} added to cart successfully!`);
+    setMessage("Added to Cart!");
   };
 
   // Add brownies and brookies directly
@@ -152,7 +152,7 @@ function Menu() {
 
     window.dispatchEvent(new Event("cartUpdated"));
 
-    setMessage(`${product.name} added to cart successfully!`);
+    setMessage("Added to Cart!");
   };
 
   // Identify cake products
@@ -208,7 +208,10 @@ function Menu() {
             <div className="product-grid">
 
               {filteredProducts.map((product) => (
-                <div className="product-card" key={`${product.id}-${product.category}`}>
+                <div
+                  className="product-card"
+                  key={`${product.id}-${product.category}`}
+                >
 
                   <div className="product-image">
                     {product.image}

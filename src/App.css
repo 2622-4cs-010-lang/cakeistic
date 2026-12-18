@@ -1553,3 +1553,102 @@
   margin-top: auto;
   width: 100%;
 }
+
+/* =====================================
+   CAKEISTIC NAVBAR - FINAL RESPONSIVE FIX
+===================================== */
+
+.menu-toggle,
+.mobile-cart {
+  display: none;
+}
+
+/* Keep original desktop alignment */
+.navbar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tablet and mobile */
+@media (max-width: 900px) {
+  .navbar {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+}
+
+/* Phone navbar */
+@media (max-width: 650px) {
+  .navbar {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas:
+      "logo cart toggle"
+      "menu menu menu";
+    align-items: center;
+    gap: 0 10px;
+    padding: 13px 5%;
+    flex-direction: unset;
+  }
+
+  .logo {
+    grid-area: logo;
+    font-size: 22px;
+    white-space: nowrap;
+  }
+
+  .desktop-cart {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+    grid-area: toggle;
+    background: #D7C2EE;
+    color: #4B3038;
+    border: none;
+    border-radius: 9px;
+    padding: 7px 11px;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .nav-links {
+    display: none;
+    grid-area: menu;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 5px;
+    padding-top: 12px;
+  }
+
+  .nav-links.nav-links-open {
+    display: flex;
+  }
+
+  .nav-links a {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 11px;
+    font-size: 14px;
+  }
+
+  .nav-links .mobile-cart {
+    display: block;
+    background: #E9DDF7;
+    color: #4B3038;
+    border-radius: 25px;
+  }
+}
