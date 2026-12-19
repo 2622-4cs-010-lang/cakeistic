@@ -4,6 +4,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 function Cart() {
+
   // Get cart items
   const getCart = () => {
     try {
@@ -154,11 +155,6 @@ Thank you!`;
 
         {!showCheckout ? (
           <>
-            <h1>Your Shopping Cart</h1>
-
-            <p>
-              Review your selected creations before placing your order.
-            </p>
 
             {cartItems.length === 0 ? (
               <div className="empty-cart">
@@ -183,43 +179,49 @@ Thank you!`;
 
                         <h3>{item.name}</h3>
 
-                        <p>
-                          {item.selectedSize || item.quantity || "Standard"}
-                        </p>
+                        <div className="cart-item-info">
 
-                        {item.selectedFlavour && (
-                          <p>Flavour: {item.selectedFlavour}</p>
-                        )}
+                          <span>
+                            {item.selectedSize || item.quantity || "Standard"}
+                          </span>
 
-                        <p>Rs. {item.price} each</p>
-
-                        <div className="cart-quantity">
-
-                          <button
-                            type="button"
-                            onClick={() => changeQuantity(index, -1)}
-                          >
-                            −
-                          </button>
-
-                          <span>{item.cartQuantity}</span>
-
-                          <button
-                            type="button"
-                            onClick={() => changeQuantity(index, 1)}
-                          >
-                            +
-                          </button>
+                          {item.selectedFlavour && (
+                            <span>{item.selectedFlavour}</span>
+                          )}
 
                         </div>
 
-                        <button
-                          type="button"
-                          className="remove-cart-item"
-                          onClick={() => removeItem(index)}
-                        >
-                          Remove
-                        </button>
+                        <div className="cart-item-actions">
+
+                          <div className="cart-quantity">
+
+                            <button
+                              type="button"
+                              onClick={() => changeQuantity(index, -1)}
+                            >
+                              −
+                            </button>
+
+                            <span>{item.cartQuantity}</span>
+
+                            <button
+                              type="button"
+                              onClick={() => changeQuantity(index, 1)}
+                            >
+                              +
+                            </button>
+
+                          </div>
+
+                          <button
+                            type="button"
+                            className="remove-cart-item"
+                            onClick={() => removeItem(index)}
+                          >
+                            Remove
+                          </button>
+
+                        </div>
 
                       </div>
 

@@ -1,22 +1,23 @@
 
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { products } from "../data/products";
 
 const categories = [
   "Cakes",
-  "Birthday Themed Cakes",
+  "Birthday Cakes",
   "Anniversary Cakes",
-  "Events",
+  "Other Celebrations",
   "Brownies and Brookies",
 ];
 
 const categoryMapping = {
   Cakes: ["Cakes"],
-  "Birthday Themed Cakes": ["Birthday Cakes"],
+  "Birthday Cakes": ["Birthday Cakes"],
   "Anniversary Cakes": ["Anniversary Cakes"],
-  Events: ["Events"],
+  "Other Celebrations": ["Events"],
   "Brownies and Brookies": ["Brownies", "Brookies"],
 };
 
@@ -36,6 +37,26 @@ function Menu() {
 
   const [message, setMessage] = useState("");
 
+  // Cart items
+  const [cartItems, setCartItems] = useState(() => {
+    return JSON.parse(localStorage.getItem("cakeisticCart") || "[]");
+  });
+
+  // Update cart whenever an item is added or cart changes
+  useEffect(() => {
+    const updateCart = () => {
+      setCartItems(
+        JSON.parse(localStorage.getItem("cakeisticCart") || "[]")
+      );
+    };
+
+    window.addEventListener("cartUpdated", updateCart);
+
+    return () => {
+      window.removeEventListener("cartUpdated", updateCart);
+    };
+  }, []);
+
   // Automatically hide success message after 3 seconds
   useEffect(() => {
     if (!message) return;
@@ -46,6 +67,18 @@ function Menu() {
 
     return () => clearTimeout(timer);
   }, [message]);
+
+  // Calculate cart quantity
+  const cartCount = cartItems.reduce(
+    (sum, item) => sum + (item.cartQuantity || 1),
+    0
+  );
+
+  // Calculate cart total
+  const cartTotal = cartItems.reduce(
+    (sum, item) => sum + item.price * (item.cartQuantity || 1),
+    0
+  );
 
   // Get products belonging to selected category
   const filteredProducts = products.filter((product) =>
@@ -167,16 +200,7 @@ function Menu() {
 
       <main className="collection-page">
 
-        <div className="collection-heading">
-          <p className="collection-subtitle">MADE WITH LOVE</p>
-
-          <h1>Our Collection</h1>
-
-          <p>
-            Explore our collection of cakes and treats,
-            lovingly created for your special moments.
-          </p>
-        </div>
+        {/* COLLECTION CATEGORY BUTTONS */}
 
         <div className="collection-buttons">
           {categories.map((category) => (
@@ -194,9 +218,9 @@ function Menu() {
           ))}
         </div>
 
-        <section className="collection-products">
+        {/* COLLECTION PRODUCTS */}
 
-          <h2>{activeCategory}</h2>
+        <section className="collection-products">
 
           {message && (
             <div className="cart-success-message" role="status">
@@ -341,6 +365,30 @@ function Menu() {
           </div>
 
         </div>
+      )}
+
+      {/* FLOATING VIEW CART BAR */}
+
+      {cartCount > 0 && (
+        <Link to="/cart" className="floating-cart">
+
+          <span className="floating-cart-count">
+            {cartCount}
+          </span>
+
+          <span className="floating-cart-text">
+            View Cart
+          </span>
+
+          <span className="floating-cart-total">
+            Rs. {cartTotal}
+          </span>
+
+          <span className="floating-cart-arrow">
+            →
+          </span>
+
+        </Link>
       )}
 
       <Footer />
