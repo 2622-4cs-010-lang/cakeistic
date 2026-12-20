@@ -30,11 +30,9 @@ const flavours = [
 
 function Menu() {
   const [activeCategory, setActiveCategory] = useState("Cakes");
-
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [selectedSize, setSelectedSize] = useState("");
   const [selectedFlavour, setSelectedFlavour] = useState("Chocolate Fudge");
-
   const [message, setMessage] = useState("");
 
   // Cart items
@@ -42,7 +40,7 @@ function Menu() {
     return JSON.parse(localStorage.getItem("cakeisticCart") || "[]");
   });
 
-  // Update cart whenever an item is added or cart changes
+  // Update cart whenever cart changes
   useEffect(() => {
     const updateCart = () => {
       setCartItems(
@@ -57,7 +55,7 @@ function Menu() {
     };
   }, []);
 
-  // Automatically hide success message after 3 seconds
+  // Hide success message after 3 seconds
   useEffect(() => {
     if (!message) return;
 
@@ -68,24 +66,24 @@ function Menu() {
     return () => clearTimeout(timer);
   }, [message]);
 
-  // Calculate cart quantity
+  // Cart quantity
   const cartCount = cartItems.reduce(
     (sum, item) => sum + (item.cartQuantity || 1),
     0
   );
 
-  // Calculate cart total
+  // Cart total
   const cartTotal = cartItems.reduce(
     (sum, item) => sum + item.price * (item.cartQuantity || 1),
     0
   );
 
-  // Get products belonging to selected category
+  // Filter products
   const filteredProducts = products.filter((product) =>
     categoryMapping[activeCategory].includes(product.category)
   );
 
-  // Get available sizes for each product
+  // Get product sizes
   const getSizes = (product) => {
     if (product.sizes) {
       return product.sizes;
@@ -99,7 +97,7 @@ function Menu() {
     ];
   };
 
-  // Open cake size and flavour selection
+  // Open size and flavour selection
   const handleAddClick = (product) => {
     setSelectedProduct(product);
     setSelectedSize(getSizes(product)[0].size);
@@ -107,7 +105,7 @@ function Menu() {
     setMessage("");
   };
 
-  // Save selected cake to cart
+  // Confirm cake order
   const handleConfirmAdd = () => {
     if (!selectedProduct || !selectedSize || !selectedFlavour) {
       return;
@@ -237,8 +235,19 @@ function Menu() {
                   key={`${product.id}-${product.category}`}
                 >
 
-                  <div className="product-image">
-                    {product.image}
+                  {/* PRODUCT IMAGE */}
+
+                  <div className={`product-image product-image-${product.id}`}>
+                    {typeof product.image === "string" &&
+                    product.image.length <= 4 ? (
+                      <span>{product.image}</span>
+                    ) : (
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        loading="lazy"
+                      />
+                    )}
                   </div>
 
                   <h3>{product.name}</h3>

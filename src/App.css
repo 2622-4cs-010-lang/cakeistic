@@ -2546,3 +2546,259 @@
     grid-row: 2;
   }
 }
+
+/* =================================
+   MOBILE CART RESPONSIVENESS
+================================= */
+
+@media (max-width: 600px) {
+
+  .cart-page {
+    padding: 30px 15px;
+    box-sizing: border-box;
+  }
+
+  .cart-items {
+    width: 100%;
+    margin: 15px auto;
+    gap: 20px;
+  }
+
+  .cart-item {
+    display: grid;
+    grid-template-columns: 75px minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px 13px;
+    border-radius: 18px;
+    align-items: start;
+  }
+
+  .cart-item-image {
+    grid-column: 1;
+    grid-row: 1;
+    width: 75px;
+    height: 72px;
+    font-size: 35px;
+  }
+
+  .cart-item-details {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .cart-item-details h3 {
+    font-size: 17px;
+    line-height: 1.35;
+    margin-bottom: 9px;
+  }
+
+  .cart-item-info {
+    gap: 6px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .cart-item-info span {
+    font-size: 12px;
+    padding: 6px 9px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .cart-item-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .cart-quantity {
+    gap: 12px;
+    padding: 8px 12px;
+  }
+
+  .cart-quantity button {
+    font-size: 18px;
+  }
+
+  .cart-quantity span {
+    font-size: 14px;
+  }
+
+  .remove-cart-item {
+    font-size: 13px;
+    padding: 5px 0;
+  }
+
+  .cart-item-total {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    text-align: center;
+    font-size: 19px;
+    margin-top: 5px;
+    white-space: normal;
+  }
+
+}
+
+
+/* =================================
+   EXTRA SMALL MOBILE SCREENS
+================================= */
+
+@media (max-width: 380px) {
+
+  .cart-item {
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 10px;
+    padding: 13px 10px;
+  }
+
+  .cart-item-image {
+    width: 60px;
+    height: 60px;
+    font-size: 30px;
+  }
+
+  .cart-item-details h3 {
+    font-size: 15px;
+  }
+
+  .cart-item-info span {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+
+  .cart-item-actions {
+    gap: 7px;
+  }
+
+  .cart-quantity {
+    gap: 9px;
+    padding: 7px 10px;
+  }
+
+  .remove-cart-item {
+    font-size: 12px;
+  }
+
+}
+.product-image {
+  width: 100%;
+  height: 250px;
+  overflow: hidden;
+  border-radius: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #FFF9F5;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+/* Spider Man Cake */
+.product-image-4 img {
+  object-position: center 85%;
+}
+
+/* Lavender */
+.product-image-1 img {
+  object-position: center 65%;
+  
+}
+
+/* Butterfly Cake */
+.product-image-7 img {
+  object-position: center 75%;
+}
+
+/* Lavender Butterfly Cake */
+.product-image-8 img {
+  object-position: center 75%;
+}
+
+/* Anniversary Cake */
+.product-image-10 img {
+  object-position: center 40%;
+}
+
+/* Ribbon Cake in annivarsery cake */
+.product-image-11 img {
+  object-position: center 75%;
+}
+
+/* Ribbon Cake */
+.product-image-2 img {
+  object-position: center 70%;
+}
+
+/* Butterfly pearls */
+.product-image-18 img {
+  object-position: center 58%;
+}
+
+/* Bday Cake */
+.product-image-15 img {
+  object-position: center 58%;
+}
+
+/* Cars Theme Cake */
+.product-image-12 img {
+  object-position: center 35%;
+}
+
+/* Lilly Cake */
+.product-image-13 img {
+  transform: scale(1.2);
+  object-position: 90% 30%;
+}
+
+/* Grandmother Theme Cake */
+.product-image-14 img {
+  object-position: center 75%;
+}
+
+/* Royal Gold Chocolate Cake */
+.product-image-20 img {
+  object-position: center 15%;
+}
+
+/* Best Dad Cake */
+.product-image-22 img {
+  object-position: center 65%;
+}
+
+/* Father Theme Cake */
+.product-image-23 img {
+  object-position: center 65%;
+}
+.category-image {
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.category-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+
+/* Birthday Cakes */
+.category-image-Birthday-Cakes img {
+  object-position: center 55%;
+}
+
+/* Anniversary Cakes */
+.category-image-Anniversary-Cakes img {
+  transform: scale(1.1);
+  object-position: center 38%;
+}
